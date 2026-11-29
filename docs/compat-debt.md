@@ -23,9 +23,6 @@ Start the next audit here; remove an item when it's done or decided.
     become internal (deprecate first: one site uses them).
   - The JavaScript's `nl-NL`/EUR fallbacks (`helpers.js`) become the browser's locale and an
     explicit currency.
-  - `api.txt` misses the response's `code` and the updater's `wp hu` commands (the CLI is
-    tooling since 2026-11-27, except the crontab commands); `hosting.md`
-    tells hosts to delete the internal `hu_state-gaffer-search`.
   - `contract.md` wording: `updates_checked` is "first read of `status()`", not "first run of
     this version"; `served: null` means not checked or no folder in the web root;
     `index_unknown` answers 503 for good. Every feature is ready to fold into the baseline after

@@ -76,7 +76,8 @@ final class ApiTest extends TestCase
 
         $lines[] = '';
         $lines[] = '# Search response (search(), the endpoint)';
-        $lines[] = implode(', ', [...array_keys(SearchRunner::empty('', SearchRunner::options([]))), 'time']);
+        // `code` only on a search that couldn't run (feature search_codes), `time` added by the endpoint.
+        $lines[] = implode(', ', [...array_keys(SearchRunner::empty('', SearchRunner::options([]))), 'time', 'code']);
 
         $lines[] = '';
         $lines[] = '# Endpoint error codes';
@@ -86,10 +87,13 @@ final class ApiTest extends TestCase
         $lines[] = implode(', ', $codes);
 
         $lines[] = '';
-        $lines[] = '# WP-CLI';
+        // Only what a crontab runs is promised (API.md); the other commands and the updater's
+        // `wp hu gaffer-search …` are tooling.
+        $lines[] = '# WP-CLI a crontab runs';
         preg_match_all("/add_command\\('([^']+)'/", self::sources("{$root}/src"), $commands);
-        sort($commands[1]);
-        array_push($lines, ...array_map(static fn(string $c): string => "wp {$c}", $commands[1]));
+        $commands = array_values(array_intersect($commands[1], ['gaffer-search update', 'gaffer-search rebuild', 'gaffer-search status']));
+        sort($commands);
+        array_push($lines, ...array_map(static fn(string $c): string => "wp {$c}", $commands));
 
         $lines[] = '';
         $lines[] = '# wp-config.php constants and the server environment';

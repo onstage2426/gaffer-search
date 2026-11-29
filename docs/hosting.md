@@ -283,10 +283,10 @@ a site within about 12 hours of its last check, and WordPress's next auto-update
 To fetch it now: open **Dashboard → Updates** (it asks again within a minute), or from WP-CLI:
 
 ```
-wp option delete hu_state-gaffer-search && wp plugin update gaffer-search
+wp hu gaffer-search check && wp plugin update gaffer-search
 ```
 
-(On a network: `wp site option delete hu_state-gaffer-search`.) A check that fails (GitHub's
+A check that fails (GitHub's
 rate limit for requests without a token is per IP address, shared by every site on a server; the
 updater then waits until GitHub's reset) looks like "no update" to the updater, so the plugin
 records when a check last found the latest release: `wp gaffer-search status` and Gaffer's
