@@ -7,6 +7,10 @@ namespace GafferSearch\Services;
 /** @internal Not part of the public API (see API.md): may change in any version. */
 class SettingsService
 {
+    /**
+     * Written by the admin screens until 0.3.0, read since (an `index_dir` set there), never
+     * written: no site has one, GAFFER_SEARCH_INDEX_DIR is the way to move the indexes.
+     */
     private const string OPTION_KEY = 'gaffer_search_options';
 
     /** @var array<string, mixed>|null */
@@ -29,36 +33,6 @@ class SettingsService
     public function get(string $key, mixed $default = null): mixed
     {
         return $this->all()[$key] ?? $default;
-    }
-
-    public function set(string $key, mixed $value): void
-    {
-        $this->setMany([$key => $value]);
-    }
-
-    /** @param array<string, mixed> $pairs */
-    public function setMany(array $pairs): void
-    {
-        $raw = get_option(self::OPTION_KEY, []);
-        foreach ($pairs as $key => $value) {
-            $raw[$key] = $value;
-        }
-        update_option(self::OPTION_KEY, $raw);
-        $this->cache = null;
-    }
-
-    /** @param list<string> $keys */
-    public function removeMany(array $keys): void
-    {
-        if ($keys === []) {
-            return;
-        }
-        $raw = get_option(self::OPTION_KEY, []);
-        foreach ($keys as $key) {
-            unset($raw[$key]);
-        }
-        update_option(self::OPTION_KEY, $raw);
-        $this->cache = null;
     }
 
     /**

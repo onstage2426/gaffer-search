@@ -59,8 +59,10 @@ final class StatusCommand
             $rows[]  = ['index' => $name, ...$index, 'ok' => $problem === null, 'problem' => $problem];
         }
 
+        // Where the index files are: GAFFER_SEARCH_INDEX_DIR, an old admin screen's setting, or uploads/.
+        $dir = (string) (new \GafferSearch\Services\SettingsService())->get('index_dir');
         if (($assoc['format'] ?? 'table') === 'json') {
-            WP_CLI::log( (string) wp_json_encode(['ok' => $ok, 'requirements' => $problems, 'indexes' => $rows], JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_INVALID_UTF8_SUBSTITUTE));
+            WP_CLI::log( (string) wp_json_encode(['ok' => $ok, 'requirements' => $problems, 'index_dir' => $dir, 'indexes' => $rows], JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_INVALID_UTF8_SUBSTITUTE));
         } elseif ($rows === []) {
             WP_CLI::warning('No index is defined in this request (the theme defines them: is it active?).');
         } else {
@@ -78,6 +80,7 @@ final class StatusCommand
                 $cells = array_map(static fn(string $c, int $w): string => str_pad( (string) $row[ $c ], $w), $columns, $widths);
                 WP_CLI::log(rtrim(implode('  ', $cells)));
             }
+            WP_CLI::log("Index files: {$dir}");
         }
 
         if (($assoc['format'] ?? 'table') !== 'json') {

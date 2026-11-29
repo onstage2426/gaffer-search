@@ -23,8 +23,6 @@ Start the next audit here; remove an item when it's done or decided.
     become internal (deprecate first: one site uses them).
   - The JavaScript's `nl-NL`/EUR fallbacks (`helpers.js`) become the browser's locale and an
     explicit currency.
-  - `gaffer_search_options` (autoloaded, unwritten since 0.3.0's admin screens): move a stored
-    `index_dir` out once (show it in `status`), drop the option and its hook.
   - `api.txt` misses the response's `code` and the updater's `wp hu` commands (the CLI is
     tooling since 2026-11-27, except the crontab commands); `hosting.md`
     tells hosts to delete the internal `hu_state-gaffer-search`.

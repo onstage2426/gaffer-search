@@ -135,7 +135,6 @@ class Bootstrap
         add_action('init', fn() => $this->lateInit(), 0);
 
         add_filter('cron_schedules', fn(array $s): array => $this->registerCronIntervals($s));
-        add_action('update_option_gaffer_search_options', fn() => $this->writeSearchConfig());
         add_action('upgrader_process_complete', fn($u, array $opts) => $this->onUpgrade($opts), 10, 2);
 
         // Multisite: a deleted site's endpoint config goes with it (WordPress removes its uploads,
