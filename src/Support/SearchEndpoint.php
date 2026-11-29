@@ -12,8 +12,6 @@ use Fuzor\Index;
  * may change only q, offset, sort[], filter[] (fields the token doesn't lock) and limit (one of
  * the token's `limits`). The search itself is SearchRunner, as from PHP.
  *
- * `?check=<site>` (no token) is a health check: {"ok": true}, or config_missing.
- *
  * Every error answer is {"error": "<message>", "code": "<code>"} (docs/contract.md):
  *   config_missing (503)   the token's site has no endpoint config
  *   token_required (400)   no token parameter
@@ -56,15 +54,6 @@ final class SearchEndpoint
     public function handle(): SearchEndpointResponse
     {
         $start = microtime(true);
-
-        // The health check, without a token: answers {"ok": true} when PHP runs here and finds
-        // that site's config, else config_missing. Says nothing else about the site.
-        if (isset($this->get['check']) && !isset($this->get['token'])) {
-            $site = is_numeric($this->get['check']) ? max(1, (int) $this->get['check']) : 1;
-            return $this->config($site) === null
-                ? $this->fail('config_missing', 'Search is not configured yet.', 503)
-                : $this->answer(['ok' => true]);
-        }
 
         // The token names its site (one config per site of a network; a single site is site 1).
         // The claim is read before the signature is checked only to pick the config — and so the

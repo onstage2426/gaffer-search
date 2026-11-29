@@ -5,6 +5,11 @@ to find the affected code, what to do.
 
 ## Unreleased
 
+### The endpoint's `?check=<site>` probe is gone (nothing to change in a theme)
+
+- It answered `{"ok": true}` without a token; nothing used it and the contract never had it. A
+  monitor that called it: search with a token instead (Gaffer's `doctor --wp` does).
+
 ### Only the crontab commands are promised (nothing to change in a theme)
 
 - `wp gaffer-search update`, `rebuild` and `status` (names, arguments, exit codes) are what a

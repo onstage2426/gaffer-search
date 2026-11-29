@@ -27,7 +27,6 @@ Start the next audit here; remove an item when it's done or decided.
     `varchar(64)`: a longer name never takes in changes). Free now, constrained after 1.0.
   - `gaffer_search_options` (autoloaded, unwritten since 0.3.0's admin screens): move a stored
     `index_dir` out once (show it in `status`), drop the option and its hook.
-  - The endpoint's `?check=<site>` probe isn't in the contract and only a test calls it: remove.
   - `api.txt` misses the response's `code` and the updater's `wp hu` commands (the CLI is
     tooling since 2026-11-27, except the crontab commands); `hosting.md`
     tells hosts to delete the internal `hu_state-gaffer-search`.

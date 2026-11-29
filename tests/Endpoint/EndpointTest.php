@@ -186,14 +186,11 @@ final class EndpointTest extends TestCase
         self::assertSame([503, 'config_missing'], [$status, $body['code']]);
     }
 
-    public function test_the_health_check_says_whether_the_sites_config_is_found(): void
+    public function test_there_is_no_health_check_without_a_token(): void
     {
-        [$status, $headers, $body] = $this->get('search', ['check' => '1']);
-        self::assertSame([200, ['ok' => true]], [$status, $body]);
-        self::assertSame('no-store', $headers['cache-control']);
-        self::assertSame(200, $this->get('search', ['check' => '2'])[0], 'site 2 has its own config');
-        self::assertSame([503, 'config_missing'], [$this->get('search', ['check' => '7'])[0], $this->get('search', ['check' => '7'])[2]['code']], 'a site without one');
-        self::assertSame('config_missing', $this->get('search', ['check' => '1'], [], 'unconfigured')[2]['code']);
+        // A probe ?check=<site> answered {"ok": true} until 2026-11-29; the contract never had it.
+        [$status, , $body] = $this->get('search', ['check' => '1']);
+        self::assertSame([400, 'token_required'], [$status, $body['code']]);
     }
 
     /** @param array<string, mixed> $params */
