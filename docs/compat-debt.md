@@ -16,19 +16,12 @@ Start the next audit here; remove an item when it's done or decided.
 
 - **Before the plugin's 1.0** (Gaffer's full-stack audit, 2026-11-22; Gaffer's Search API is
   experimental until then and freezes with it). Decide in one cycle:
-  - `Search::count()`/`facet_counts()` (Gaffer) return 0/empty when the search couldn't run
-    (`code` set): null then; `count()` has no user (remove).
-  - `Counter` has no `attrs()`: a theme copies `endpoint`/`token` into `createCounter()` by hand.
-    Gaffer writes them; then the public `endpoint`/`token` on `Archive`, `Searchbar`, `Counter`
-    become internal (deprecate first: one site uses them).
-  - The JavaScript's `nl-NL`/EUR fallbacks (`helpers.js`) become the browser's locale and an
-    explicit currency.
-  - `contract.md` wording: `updates_checked` is "first read of `status()`", not "first run of
-    this version"; `served: null` means not checked or no folder in the web root;
-    `index_unknown` answers 503 for good. Every feature is ready to fold into the baseline after
-    those two wordings.
-  - Fuzor's warning text reaches sites (console, `initial()` JSON in cached pages, doctor
-    baselines) while Fuzor calls it unstable: prefix it or declare it free.
+  - Done on 2026-11-27/29: `Counter::attrs()` (the search objects' `endpoint`/`token` internal),
+    `Search::count()` removed and `facet_counts()` null on a failed search, `formatCurrency()`
+    needs the currency, the `?check=` probe gone, index names at most 64 characters, the old
+    settings option no longer written, `api.txt` with `code` and only the crontab commands, the
+    contract's wording, warning text declared free.
+  - Every feature is ready to fold into the baseline (the user: at the plugin's 1.0).
 - **Requests to libraries we own** (2026-11-22, none breaks anything there): Fuzor: throw on an
   index file with missing info keys (`IndexFiles` opens with `@` today), promise an order for
   facet values with equal counts. The updater library: an option that requires the release asset

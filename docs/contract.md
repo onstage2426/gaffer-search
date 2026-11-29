@@ -127,7 +127,7 @@ An unknown key is ignored; `problems()` doesn't see requests, so the fixtures co
 | `exhaustive` | bool | false when the page's ranking is approximate: a broad search with words ranked its best candidates (`max_docs`) instead of every match; `total` is still exact. Always true without words |
 | `approximateFacets` | list of fields | facets whose counts (and `facetStats`) were computed over a capped set of the matches, so they are approximate |
 | `truncatedFacets` | list of fields | facets that have more values than they list (`facet_values`) |
-| `warnings` | list of strings | ignored options, undeclared fields: a misconfiguration, not an error |
+| `warnings` | list of strings | ignored options, undeclared fields: a misconfiguration, not an error. Their text is for people and may change in any release (part of it is Fuzor's): count them, match none of it |
 | `code` | string | feature `search_codes`, `search()` only: the search couldn't run, and the response is empty for that reason, not because nothing matched: `index_not_built` or `search_failed` (the endpoint's codes, below). Missing when it searched |
 
 **Hit:** `id` (int) and the stored fields `attributes` asks for: text as plain text, numbers as numbers (a whole float may arrive as an int, as JSON has one number type), taxonomy fields as lists of slugs; `labels` (the hit's
@@ -216,7 +216,7 @@ Per defined index:
 | `pending_since` | ?int | feature `pending_updates`: when the oldest of them was logged (Unix time), null when none: an old one means the updates don't run here |
 | `drift` | ?int | feature `health_checks`: how many documents of the last daily sample (about 60, compared with the database) differed: a write that fires no hook (direct SQL, an import past WordPress). They were put in the update log, so the next update fixes them; more than 0 means such writes happen. Null before the first check |
 | `drift_checked` | ?int | feature `health_checks`: when that sample was taken (Unix time), null before the first one |
-| `updates_checked` | int | feature `update_checks`: when the plugin's updater last found the latest release and its built zip (Unix time; before its first check, when this plugin version first ran). The same for every index: one updater serves the site (the network). Days old means the site gets no plugin updates (GitHub unreachable or rate-limited, the repository moved, a release without its zip), which the updater otherwise shows as "no update" |
+| `updates_checked` | int | feature `update_checks`: when the plugin's updater last found the latest release and its built zip (Unix time; before its first check, when `status()` was first read). The same for every index: one updater serves the site (the network). Days old means the site gets no plugin updates (GitHub unreachable or rate-limited, the repository moved, a release without its zip), which the updater otherwise shows as "no update" |
 | `update_error` | ?string | feature `update_checks`: the last failed check's error when it came after the last successful one, else null |
 | `served` | ?list<string> | feature `health_checks`: the plugin's folders (relative to `wp-content`) that served a probe file to a request like a visitor's in the last daily check: an index file there can be downloaded, hidden documents too (nginx ignores the deny `.htaccess`). Empty: none did; null: not checked yet, or no folder inside the web root |
 
@@ -260,7 +260,7 @@ Answers a SearchResponse as JSON (plus `time`), or an error: `{"error": "<messag
 | `token_required` | 400 | |
 | `index_missing` | 400 | the token names no index |
 | `language_unknown` | 400 | the index has no file for the token's language (the site gained or lost languages since the page was made): the page is stale |
-| `index_unknown` | 503 | the token names an index the site doesn't define |
+| `index_unknown` | 503 | the token names an index the site doesn't define. A 503 although it doesn't pass by itself: the page (from a cache) is older than the theme's config, and a fresh copy of the page has a token that works |
 | `index_not_built` | 503 | |
 | `search_failed` | 503 | details in the PHP error log |
 | `config_missing` | 503 | the endpoint can't find its config |
