@@ -23,8 +23,6 @@ Start the next audit here; remove an item when it's done or decided.
     become internal (deprecate first: one site uses them).
   - The JavaScript's `nl-NL`/EUR fallbacks (`helpers.js`) become the browser's locale and an
     explicit currency.
-  - `problems()` refuses an index name over 64 characters (the update log's `index_name` is
-    `varchar(64)`: a longer name never takes in changes). Free now, constrained after 1.0.
   - `gaffer_search_options` (autoloaded, unwritten since 0.3.0's admin screens): move a stored
     `index_dir` out once (show it in `status`), drop the option and its hook.
   - `api.txt` misses the response's `code` and the updater's `wp hu` commands (the CLI is

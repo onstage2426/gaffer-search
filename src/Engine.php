@@ -38,6 +38,9 @@ final class Engine
 
     private const array TYPES = ['products', 'posts'];
 
+    /** An index name's length at most (the update log's index_name column). */
+    private const int MAX_NAME = 64;
+
     /** The definition keys contract 1 knows, per type. */
     private const array KEYS = [
         'common'   => ['type', 'label', 'searchable', 'facets', 'sortable', 'meta', 'taxonomies', 'direct_terms', 'fields', 'synonyms', 'rebuild', 'version', 'document', 'labels'],
@@ -296,6 +299,10 @@ final class Engine
     {
         if (!preg_match('/^[a-z0-9_]+$/', $name)) {
             return ["\"{$name}\": an index name is lowercase letters, digits and underscores"];
+        }
+        // The update log keeps the name in a varchar(64): a longer one would never take in changes.
+        if (strlen($name) > self::MAX_NAME) {
+            return ["\"{$name}\": an index name has at most " . self::MAX_NAME . ' characters'];
         }
         $type = $definition['type'] ?? null;
         if (!in_array($type, self::TYPES, true)) {

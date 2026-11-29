@@ -151,7 +151,7 @@ boots); the engine reads definitions from `init` on, for searches, builds and WP
 Every request that may search or build calls it; a build that runs in a request without
 definitions keeps the old index (see `status()`).
 
-`$indexes` maps an index name (`[a-z0-9_]+`) to a definition:
+`$indexes` maps an index name (`[a-z0-9_]+`, at most 64 characters) to a definition:
 
 | Key | Type | Meaning |
 |---|---|---|

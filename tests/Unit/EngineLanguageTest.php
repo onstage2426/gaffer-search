@@ -25,4 +25,11 @@ final class EngineLanguageTest extends TestCase
 
         self::assertNotNull((new IndexRegistry())->builder('news'), 'a plugin update before the theme\'s must not undefine its index');
     }
+
+    public function test_an_index_name_fits_the_update_log(): void
+    {
+        $name = str_repeat('a', 65);
+        self::assertSame(["\"{$name}\": an index name has at most 64 characters"], (new \GafferSearch\Engine())->problems([$name => ['type' => 'posts']]));
+        self::assertSame([], (new \GafferSearch\Engine())->problems([str_repeat('a', 64) => ['type' => 'posts']]));
+    }
 }

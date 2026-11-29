@@ -5,6 +5,11 @@ to find the affected code, what to do.
 
 ## Unreleased
 
+### An index name has at most 64 characters
+
+- `problems()` names a longer one (the update log stores 64): such an index never took in changes.
+  Find: the keys of `indexes` in `config/search.php`.
+
 ### The endpoint's `?check=<site>` probe is gone (nothing to change in a theme)
 
 - It answered `{"ok": true}` without a token; nothing used it and the contract never had it. A
