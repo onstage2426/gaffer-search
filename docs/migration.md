@@ -3,7 +3,7 @@
 What a theme changes when it updates the plugin. Newest first. Each entry: what changed, how
 to find the affected code, what to do.
 
-## Unreleased
+## v0.4.0 (2026-12-02)
 
 ### An index name has at most 64 characters
 
