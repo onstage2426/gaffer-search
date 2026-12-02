@@ -149,6 +149,11 @@ abstract class TestCase extends \PHPUnit\Framework\TestCase
 /** The fixture index's builder: only what the registry and Locks::term() ask. */
 final class FixtureBuilder implements IndexBuilderInterface
 {
+    /** @param int|null $limit Only the first this many of TestCase::documents(). */
+    public function __construct(private readonly ?int $limit = null)
+    {
+    }
+
     public function schema(BuildContext $context): SchemaConfig
     {
         return new SchemaConfig(filterableAttributes: TestCase::FACETS, sortableAttributes: TestCase::FACETS, searchableAttributes: ['title', 'description']);
@@ -156,7 +161,7 @@ final class FixtureBuilder implements IndexBuilderInterface
 
     public function documents(BuildContext $context): iterable
     {
-        return TestCase::documents();
+        return array_slice(TestCase::documents(), 0, $this->limit);
     }
 
     public function documentsFor(BuildContext $context, int ...$ids): iterable

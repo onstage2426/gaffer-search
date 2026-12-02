@@ -527,9 +527,16 @@ class IndexService
 
             // insert() reads the generator a chunk at a time (Config::$insertChunkSize), so
             // memory follows the chunk, not the index; the progress (isBuilding()) is updated
-            // once per builder batch.
-            $new->insert($this->documents->generateDocs($name, $context), progress: function (int $done) use ($name, $chunkSize, &$count): void {
-                $count = $done;
+            // once per builder batch. The count is the documents handed over, not the progress:
+            // Fuzor's one-document insert reports none.
+            $count = 0;
+            $documents = (function () use ($name, $context, &$count): \Generator {
+                foreach ($this->documents->generateDocs($name, $context) as $doc) {
+                    $count++;
+                    yield $doc;
+                }
+            })();
+            $new->insert($documents, progress: function (int $done) use ($name, $chunkSize): void {
                 if ($done % $chunkSize === 0) {
                     State::heartbeat($name, $done);
                 }

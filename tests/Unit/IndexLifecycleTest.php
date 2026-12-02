@@ -56,6 +56,15 @@ final class IndexLifecycleTest extends TestCase
         self::assertSame([self::NAME], $this->service->needsBuild(), 'its file deleted');
     }
 
+    public function test_a_build_counts_its_documents_also_when_there_is_one(): void
+    {
+        self::assertSame([self::NAME => 12], $this->service->build(self::NAME));
+
+        self::register(new IndexDefinition(name: self::NAME, label: 'Lifecycle', description: ''), new FixtureBuilder(1));
+        $service = new IndexService(new SettingsService(), new IndexRegistry(), $this->queue);
+        self::assertSame([self::NAME => 1], $service->build(self::NAME));
+    }
+
     public function test_a_language_added_needs_a_build(): void
     {
         Languages::set(new TwoLanguages());
